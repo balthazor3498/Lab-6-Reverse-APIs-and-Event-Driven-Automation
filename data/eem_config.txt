@@ -1,0 +1,9 @@
+event manager applet L6_INTERFACE_DOWN
+event syslog pattern "LINK-3-UPDOWN.*changed state to down"
+action 1.0 syslog msg "Lab 6 interface down"
+
+    Guestshell was unavailable in the Cisco Catalyst 8000V sandbox used for this lab.
+    Another IOS XE platform may support Guestshell.
+    Guestshell would allow the EEM applet to execute the HTTP POST.
+    The /eem/event endpoint was tested successfully using a manual POST request.
+    

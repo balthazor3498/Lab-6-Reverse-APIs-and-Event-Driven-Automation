@@ -1,0 +1,17 @@
+{
+    "success": true,
+    "deck_id": "5hgvjrl7moog",
+    "cards": [
+        {
+            "code": "QS",
+            "image": "https://deckofcardsapi.com/static/img/QS.png",
+            "images": {
+                "svg": "https://deckofcardsapi.com/static/img/QS.svg",
+                "png": "https://deckofcardsapi.com/static/img/QS.png"
+            },
+            "value": "QUEEN",
+            "suit": "SPADES"
+        }
+    ],
+    "remaining": 51
+}

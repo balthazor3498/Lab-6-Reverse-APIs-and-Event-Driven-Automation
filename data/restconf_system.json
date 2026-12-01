@@ -1,0 +1,928 @@
+{
+    "Cisco-IOS-XE-native:native": {
+        "version": "17.15",
+        "boot-start-marker": [
+            null
+        ],
+        "boot-end-marker": [
+            null
+        ],
+        "banner": {
+            "login": {
+                "banner": "\nOdisee netwerklab - beheerd via Ansible (group_vars)\n"
+            },
+            "motd": {
+                "banner": "\nLab DevOps Odisee - enkel geautoriseerde toegang\n"
+            }
+        },
+        "memory": {
+            "free": {
+                "low-watermark": {
+                    "processor": 204144
+                }
+            }
+        },
+        "service": {
+            "password-encryption": [
+                null
+            ]
+        },
+        "platform": {
+            "Cisco-IOS-XE-platform:console": {
+                "output": "virtual"
+            },
+            "Cisco-IOS-XE-platform:qfp": {
+                "utilization": {
+                    "monitor": {
+                        "load": 80
+                    }
+                }
+            },
+            "Cisco-IOS-XE-platform:sslvpn": {
+                "use-pd": [
+                    null
+                ]
+            }
+        },
+        "hostname": "Hai-NETCONF",
+        "enable": {
+            "password": {
+                "type": "7",
+                "secret": "15315A1F07257A767B6760"
+            },
+            "secret": {
+                "type": "9",
+                "secret": "$9$QFKir/5RZtFBuk$J8E4iGPu/85pKFwChUkcm1Gz0fsTmjE8eT9bqit4YM2"
+            }
+        },
+        "username": [
+            {
+                "name": "admin",
+                "privilege": 15,
+                "secret": {
+                    "encryption": "9",
+                    "secret": "$9$xfJaj985/31C8k$4zR/SzPia87KuG0p9XZIrcS31V8i4skDuWbK/3HmU/Q"
+                }
+            },
+            {
+                "name": "samer@ogero.lab",
+                "secret": {
+                    "encryption": "9",
+                    "secret": "$9$es4T7L5SrQ5r9U$BuhoH64BAJTYFWvN9pC/m6FOAl6mSIjIY/XUt3L3Yiw"
+                }
+            }
+        ],
+        "vrf": {
+            "definition": [
+                {
+                    "name": "HOSTFILE_LAB",
+                    "address-family": {
+                        "ipv4": {}
+                    }
+                },
+                {
+                    "name": "Mgmt-vrf",
+                    "address-family": {
+                        "ipv4": {},
+                        "ipv6": {}
+                    }
+                }
+            ]
+        },
+        "ip": {
+            "local": {
+                "pool": [
+                    {
+                        "id": "SUBSCRIBER_POOL",
+                        "start": "100.64.10.2",
+                        "last": "100.64.10.254"
+                    }
+                ]
+            },
+            "domain": {
+                "lookup": false,
+                "name-container": {
+                    "name-no-vrf": "devnet.lab"
+                },
+                "name": "devnet.lab"
+            },
+            "default-gateway": "10.10.20.254",
+            "forward-protocol-v2": {
+                "nd": true,
+                "udp": {}
+            },
+            "forward-protocol": {
+                "protocol": "nd"
+            },
+            "route": {
+                "ip-route-interface-forwarding-list": [
+                    {
+                        "prefix": "0.0.0.0",
+                        "mask": "0.0.0.0",
+                        "fwd-list": [
+                            {
+                                "fwd": "10.10.20.254"
+                            }
+                        ]
+                    }
+                ]
+            },
+            "ssh": {
+                "version": 2,
+                "bulk-mode": {
+                    "window-size": 131072
+                }
+            },
+            "tcp": {
+                "ack-tuning": {},
+                "RST-config": {
+                    "RST-count": 10,
+                    "RST-window": 5000
+                }
+            },
+            "Cisco-IOS-XE-http:http": {
+                "authentication": {
+                    "aaa": {
+                        "login-authentication": "default"
+                    }
+                },
+                "server": true,
+                "secure-server": true
+            },
+            "Cisco-IOS-XE-nat:nat": {
+                "service": {
+                    "gatekeeper": [
+                        null
+                    ]
+                }
+            }
+        },
+        "interface": {
+            "GigabitEthernet": [
+                {
+                    "name": "1",
+                    "ip": {
+                        "address": {
+                            "primary": {
+                                "address": "10.10.20.148",
+                                "mask": "255.255.255.0"
+                            }
+                        }
+                    },
+                    "Cisco-IOS-XE-ethernet:negotiation": {
+                        "auto": true
+                    }
+                },
+                {
+                    "name": "2",
+                    "Cisco-IOS-XE-ethernet:negotiation": {
+                        "auto": true
+                    }
+                },
+                {
+                    "name": "2.100",
+                    "encapsulation": {
+                        "dot1Q": {
+                            "vlan-id": 100
+                        }
+                    },
+                    "Cisco-IOS-XE-ethernet:pppoe": {
+                        "enable-default-config": {
+                            "group": "BNG_BBA_GROUP"
+                        },
+                        "enable-config": {
+                            "pppoe-enable": [
+                                null
+                            ],
+                            "group-name": "BNG_BBA_GROUP"
+                        },
+                        "enable": {
+                            "group": "BNG_BBA_GROUP"
+                        }
+                    }
+                },
+                {
+                    "name": "3",
+                    "Cisco-IOS-XE-ethernet:negotiation": {
+                        "auto": true
+                    }
+                },
+                {
+                    "name": "3.10",
+                    "description": "VLAN 10 - SALES",
+                    "encapsulation": {
+                        "dot1Q": {
+                            "vlan-id": 10
+                        }
+                    },
+                    "ip": {
+                        "address": {
+                            "primary": {
+                                "address": "192.168.10.1",
+                                "mask": "255.255.255.0"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "3.100",
+                    "encapsulation": {
+                        "dot1Q": {
+                            "vlan-id": 100
+                        }
+                    },
+                    "Cisco-IOS-XE-ethernet:pppoe": {
+                        "enable-default-config": {
+                            "group": "global"
+                        },
+                        "enable-config": {
+                            "pppoe-enable": [
+                                null
+                            ],
+                            "group-name": "global"
+                        },
+                        "enable": {
+                            "group": "global"
+                        }
+                    },
+                    "Cisco-IOS-XE-ethernet:pppoe-client": {
+                        "dial-pool-number-list": [
+                            {
+                                "number": 1
+                            }
+                        ],
+                        "dial-pool-number": 1
+                    }
+                },
+                {
+                    "name": "3.110",
+                    "description": "VLAN 110",
+                    "encapsulation": {
+                        "dot1Q": {
+                            "vlan-id": 110
+                        }
+                    },
+                    "ip": {
+                        "address": {
+                            "primary": {
+                                "address": "192.168.110.1",
+                                "mask": "255.255.255.0"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "3.120",
+                    "description": "VLAN 120",
+                    "encapsulation": {
+                        "dot1Q": {
+                            "vlan-id": 120
+                        }
+                    },
+                    "ip": {
+                        "address": {
+                            "primary": {
+                                "address": "192.168.120.1",
+                                "mask": "255.255.255.0"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "3.130",
+                    "description": "VLAN 130",
+                    "encapsulation": {
+                        "dot1Q": {
+                            "vlan-id": 130
+                        }
+                    },
+                    "ip": {
+                        "address": {
+                            "primary": {
+                                "address": "192.168.130.1",
+                                "mask": "255.255.255.0"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "3.210",
+                    "description": "VLAN 210 - STUDENTEN",
+                    "encapsulation": {
+                        "dot1Q": {
+                            "vlan-id": 210
+                        }
+                    }
+                },
+                {
+                    "name": "3.220",
+                    "description": "VLAN 220 - DOCENTEN",
+                    "encapsulation": {
+                        "dot1Q": {
+                            "vlan-id": 220
+                        }
+                    }
+                },
+                {
+                    "name": "3.230",
+                    "description": "VLAN 230 - SERVERS",
+                    "encapsulation": {
+                        "dot1Q": {
+                            "vlan-id": 230
+                        }
+                    }
+                },
+                {
+                    "name": "3.901",
+                    "description": "HOSTFILE parser test",
+                    "encapsulation": {
+                        "dot1Q": {
+                            "vlan-id": 901
+                        }
+                    },
+                    "vrf": {
+                        "forwarding": "HOSTFILE_LAB"
+                    },
+                    "ip": {
+                        "address": {
+                            "primary": {
+                                "address": "192.0.2.1",
+                                "mask": "255.255.255.0"
+                            }
+                        }
+                    }
+                }
+            ],
+            "Loopback": [
+                {
+                    "name": 1,
+                    "description": "My NETCONF loopback",
+                    "ip": {
+                        "address": {
+                            "primary": {
+                                "address": "10.1.1.1",
+                                "mask": "255.255.255.0"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": 2,
+                    "description": "My second RESTCONF loopback",
+                    "ip": {
+                        "address": {
+                            "primary": {
+                                "address": "10.57.2.1",
+                                "mask": "255.255.255.240"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": 3,
+                    "ip": {
+                        "address": {
+                            "primary": {
+                                "address": "10.57.3.1",
+                                "mask": "255.255.255.248"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": 4,
+                    "description": "Lab03 Loopback 4",
+                    "ip": {
+                        "address": {
+                            "primary": {
+                                "address": "10.57.4.1",
+                                "mask": "255.255.255.252"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": 22,
+                    "description": "My second RESTCONF loopback",
+                    "ip": {
+                        "address": {
+                            "primary": {
+                                "address": "10.2.1.1",
+                                "mask": "255.255.255.0"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": 100,
+                    "description": "Automation-Test",
+                    "ip": {
+                        "address": {
+                            "primary": {
+                                "address": "10.100.100.1",
+                                "mask": "255.255.255.255"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": 101,
+                    "description": "My first RESTCONF loopback",
+                    "ip": {
+                        "address": {
+                            "primary": {
+                                "address": "10.101.1.1",
+                                "mask": "255.255.255.0"
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": 102,
+                    "description": "My second RESTCONF loopback",
+                    "ip": {
+                        "address": {
+                            "primary": {
+                                "address": "10.102.1.1",
+                                "mask": "255.255.255.0"
+                            }
+                        }
+                    }
+                }
+            ],
+            "Dialer": [
+                {
+                    "name": 1,
+                    "encapsulation": {
+                        "ppp": {}
+                    },
+                    "ip": {
+                        "address": {
+                            "negotiated": [
+                                null
+                            ]
+                        }
+                    },
+                    "mtu": 1492,
+                    "Cisco-IOS-XE-dialer:dialer": {
+                        "pool": 1,
+                        "idle-timeout": 0
+                    },
+                    "Cisco-IOS-XE-dialer:dialer-group": 1,
+                    "Cisco-IOS-XE-ppp:ppp": {
+                        "chap": {
+                            "hostname": "samer@ogero.lab",
+                            "password": {
+                                "enryption-type": "7",
+                                "ppp-auth-password": "132916103B0D17397A767B"
+                            }
+                        }
+                    }
+                }
+            ],
+            "Virtual-Template": [
+                {
+                    "name": 1,
+                    "ip": {
+                        "unnumbered": "Loopback100"
+                    },
+                    "mtu": 1492,
+                    "peer": {
+                        "default": {
+                            "ip": {
+                                "address-config": {
+                                    "address": {
+                                        "pool": {
+                                            "pools": "SUBSCRIBER_POOL"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "Cisco-IOS-XE-ppp:ppp": {
+                        "authentication": {
+                            "method": "chap",
+                            "pap": [
+                                null
+                            ]
+                        },
+                        "ipcp": {
+                            "dns": {
+                                "primary": {
+                                    "primary-dns-address": "8.8.8.8",
+                                    "secondary-dns-address": "1.1.1.1"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "control-plane": {},
+        "logging": {
+            "monitor-config": {
+                "common-config": {
+                    "monitor": {
+                        "severity": "informational"
+                    }
+                }
+            },
+            "buffered-config": {
+                "common-config": {
+                    "buffered": {
+                        "size-value": 16384
+                    }
+                }
+            },
+            "buffered": {
+                "size-value": 16384
+            },
+            "console-config": {
+                "common-config": {
+                    "console": {
+                        "severity": "warnings"
+                    }
+                }
+            },
+            "host": {
+                "ipv4-host-list": [
+                    {
+                        "ipv4-host": "10.10.10.200"
+                    }
+                ]
+            },
+            "hostip": "10.10.10.200"
+        },
+        "aaa": {
+            "Cisco-IOS-XE-aaa:new-model": [
+                null
+            ],
+            "Cisco-IOS-XE-aaa:group": {
+                "server": {
+                    "tacacsplus": [
+                        {
+                            "name": "labtac",
+                            "server": {
+                                "name": [
+                                    {
+                                        "name": "sandboxtacacs"
+                                    }
+                                ]
+                            },
+                            "ip": {
+                                "tacacs": {
+                                    "source-interface": {
+                                        "GigabitEthernet": "1"
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            "Cisco-IOS-XE-aaa:authentication": {
+                "login": [
+                    {
+                        "name": "default",
+                        "a1": {
+                            "group": "labtac"
+                        },
+                        "a2": {
+                            "local": [
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "name": "netconf-authn",
+                        "a1": {
+                            "group": "labtac"
+                        },
+                        "a2": {
+                            "local": [
+                                null
+                            ]
+                        }
+                    }
+                ],
+                "ppp": [
+                    {
+                        "id": "default",
+                        "a1": {
+                            "local": [
+                                null
+                            ]
+                        }
+                    }
+                ]
+            },
+            "Cisco-IOS-XE-aaa:authorization": {
+                "commands": [
+                    {
+                        "level": 1,
+                        "list-name": "default",
+                        "a1": {
+                            "group": "labtac"
+                        },
+                        "a2": {
+                            "local": [
+                                null
+                            ]
+                        },
+                        "a3": {
+                            "if-authenticated": [
+                                null
+                            ]
+                        },
+                        "group": "labtac",
+                        "if-authenticated": [
+                            null
+                        ]
+                    },
+                    {
+                        "level": 15,
+                        "list-name": "default",
+                        "a1": {
+                            "group": "labtac"
+                        },
+                        "a2": {
+                            "local": [
+                                null
+                            ]
+                        },
+                        "a3": {
+                            "if-authenticated": [
+                                null
+                            ]
+                        },
+                        "group": "labtac",
+                        "if-authenticated": [
+                            null
+                        ]
+                    }
+                ],
+                "exec": [
+                    {
+                        "name": "default",
+                        "a1": {
+                            "group": "labtac"
+                        },
+                        "a2": {
+                            "local": [
+                                null
+                            ]
+                        },
+                        "a3": {
+                            "if-authenticated": [
+                                null
+                            ]
+                        }
+                    },
+                    {
+                        "name": "netconf-authz",
+                        "a1": {
+                            "group": "labtac"
+                        },
+                        "a2": {
+                            "local": [
+                                null
+                            ]
+                        }
+                    }
+                ],
+                "network": [
+                    {
+                        "id": "default",
+                        "a1": {
+                            "local": [
+                                null
+                            ]
+                        }
+                    }
+                ]
+            },
+            "Cisco-IOS-XE-aaa:session-id": "common"
+        },
+        "login": {
+            "on-success": {
+                "log": {}
+            }
+        },
+        "redundancy": {},
+        "subscriber-config": {
+            "template-config": {
+                "templating": true
+            }
+        },
+        "subscriber": {
+            "templating": [
+                null
+            ]
+        },
+        "tacacs": {
+            "Cisco-IOS-XE-aaa:server": [
+                {
+                    "name": "sandboxtacacs",
+                    "address": {
+                        "ipv4": "10.17.248.43"
+                    },
+                    "key": {
+                        "encryption": "7",
+                        "key": "045218030C20581602"
+                    }
+                }
+            ]
+        },
+        "tacacs-server": {
+            "Cisco-IOS-XE-aaa:host": [
+                {
+                    "name": "sandboxtacacs"
+                }
+            ]
+        },
+        "vtp": {
+            "Cisco-IOS-XE-vtp:mode": {
+                "server": {}
+            }
+        },
+        "crypto": {
+            "Cisco-IOS-XE-crypto:pki": {
+                "trustpoint": [
+                    {
+                        "id": "SLA-TrustPoint",
+                        "enrollment": {
+                            "enrollment-method": {
+                                "pkcs12": [
+                                    null
+                                ]
+                            },
+                            "pkcs12": [
+                                null
+                            ]
+                        },
+                        "hash": "sha512",
+                        "revocation-check": [
+                            "crl"
+                        ]
+                    },
+                    {
+                        "id": "TP-self-signed-2996086467",
+                        "enrollment": {
+                            "enrollment-method": {
+                                "selfsigned": [
+                                    null
+                                ]
+                            },
+                            "selfsigned": [
+                                null
+                            ]
+                        },
+                        "hash": "sha512",
+                        "revocation-check": [
+                            "none"
+                        ],
+                        "rsakeypair": {
+                            "key-label": "TP-self-signed-2996086467"
+                        },
+                        "subject-name": "cn=IOS-Self-Signed-Certificate-2996086467"
+                    }
+                ]
+            }
+        },
+        "router": {
+            "Cisco-IOS-XE-ospf:router-ospf": {
+                "ospf": {
+                    "process-id": [
+                        {
+                            "id": 57
+                        }
+                    ]
+                }
+            }
+        },
+        "license": {
+            "udi": {
+                "pid": "C8000V",
+                "sn": "9P9QRI7SOVR"
+            }
+        },
+        "line": {
+            "aux": [
+                {
+                    "first": "0"
+                }
+            ],
+            "console": [
+                {
+                    "first": "0",
+                    "stopbits": "1"
+                }
+            ],
+            "vty": [
+                {
+                    "first": 0,
+                    "last": 4,
+                    "transport": {
+                        "input": {
+                            "input": [
+                                "ssh"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "ntp": {
+            "Cisco-IOS-XE-ntp:server": {
+                "server-list": [
+                    {
+                        "ip-address": "162.159.200.1",
+                        "burst": false,
+                        "iburst": false
+                    },
+                    {
+                        "ip-address": "192.168.56.1",
+                        "burst": false,
+                        "iburst": false
+                    },
+                    {
+                        "ip-address": "216.239.35.0",
+                        "burst": false,
+                        "iburst": false
+                    }
+                ]
+            }
+        },
+        "event": {
+            "Cisco-IOS-XE-eem:manager": {
+                "applet": [
+                    {
+                        "name": "L6_INTERFACE_DOWN",
+                        "event": {
+                            "syslog-choice": {
+                                "pattern": "LINK-3-UPDOWN.*changed state to down"
+                            }
+                        },
+                        "action-config": {
+                            "action": [
+                                {
+                                    "name": "1.0",
+                                    "syslog-option": {
+                                        "msg": "Lab 6 interface down"
+                                    }
+                                }
+                            ]
+                        },
+                        "action": [
+                            {
+                                "name": "1.0",
+                                "syslog-option": {
+                                    "msg": "Lab 6 interface down"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        "Cisco-IOS-XE-arp:arp": {
+            "vrf": [
+                {
+                    "vrf-name": "HOSTFILE_LAB",
+                    "arp-entry": [
+                        {
+                            "ip": "192.0.2.2",
+                            "hardware-address": "0200.0000.0902",
+                            "arp-type": "ARPA"
+                        }
+                    ]
+                }
+            ]
+        },
+        "Cisco-IOS-XE-bba-group:bba-group": {
+            "pppoe": [
+                {
+                    "id": "BNG_BBA_GROUP",
+                    "virtual-template": 1
+                }
+            ]
+        },
+        "Cisco-IOS-XE-diagnostics:diagnostic": {
+            "bootup": {
+                "level": "minimal"
+            }
+        },
+        "Cisco-IOS-XE-dialer:dialer-list": [
+            {
+                "group-number": 1,
+                "protocol": [
+                    {
+                        "protocol-type": "ip",
+                        "access": "permit"
+                    }
+                ]
+            }
+        ]
+    }
+}
